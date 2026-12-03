@@ -37,12 +37,10 @@ def collect(ctx) -> dict:
 
     summary_rows = _read_summary(summary_path) if summary_path.exists() else []
     total_gw = sum(float(row["capacity_gw"]) for row in summary_rows)
-    rooftop = float(cfgmod.get(cfg, "capacity.rooftop_gw", 0) or 0)
-    total_with_rooftop = total_gw + rooftop
 
     check("summary_exists", summary_path.exists(), str(summary_path))
     check("summary_non_empty", len(summary_rows) > 0, f"{len(summary_rows)} clusters")
-    check("capacity_positive", total_gw > 0, f"{total_gw:.3f} GW large-scale")
+    check("capacity_positive", total_gw > 0, f"{total_gw:.3f} GW large-scale solar")
 
     merged_features = _feature_count(merged_path) if merged_path.exists() else 0
     check("merged_exists", merged_path.exists(), str(merged_path))
@@ -71,14 +69,12 @@ def collect(ctx) -> dict:
     reference_quarter = cfgmod.get(cfg, "validation.reference_quarter")
     if reference_quarter and quarter == reference_quarter:
         expected = cfgmod.get(cfg, "validation.reference_total_gw")
-        reference_rooftop = cfgmod.get(cfg, "validation.reference_rooftop_gw", rooftop)
         tolerance = cfgmod.get(cfg, "validation.reference_tolerance_pct", 2.0)
-        measured = total_gw + reference_rooftop
-        delta = abs(measured - expected) / expected * 100 if expected else 100
+        delta = abs(total_gw - expected) / expected * 100 if expected else 100
         check(
             "published_quarter_reference",
             delta <= tolerance,
-            f"measured {measured:.3f} GW vs {expected} GW (+/-{tolerance}%)",
+            f"measured {total_gw:.3f} GW vs {expected} GW (+/-{tolerance}%)",
         )
 
     passed = all(item["passed"] for item in checks)
@@ -87,8 +83,6 @@ def collect(ctx) -> dict:
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "passed": passed,
         "total_gw_large_scale": round(total_gw, 4),
-        "rooftop_gw": rooftop,
-        "total_gw_with_rooftop": round(total_with_rooftop, 4),
         "clusters": len(summary_rows),
         "merged_features": merged_features,
         "osm_features": osm_features,

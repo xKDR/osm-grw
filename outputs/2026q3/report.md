@@ -3,8 +3,6 @@
 | Measure | Value |
 |---|---|
 | Large-scale solar (satellite) | 130.748 GW |
-| CEA rooftop adjustment | 32.600 GW |
-| Total solar capacity | 163.348 GW |
 | Clusters | 4425 |
 | Merged vector features | 4560 |
 
@@ -16,9 +14,9 @@ Provenance:
 - Config: 50% crop padding, 68.69 MW/km2, 10,000 m2 minimum area
 - Run date: 2026-12-03
 
-The satellite estimate covers utility-scale projects visible in OpenStreetMap.
-It excludes rooftop solar, so the CEA rooftop series is added separately. It
-also cannot establish whether a detected plant is connected to the grid.
+The estimate covers utility-scale projects visible in OpenStreetMap. Rooftop
+solar and small-scale installations are out of scope, and the method cannot
+establish whether a detected plant is connected to the grid.
 
 ## Links
 
@@ -28,7 +26,7 @@ also cannot establish whether a detected plant is connected to the grid.
 ## Reproduce
 
 ```bash
-osm-grw run --quarter 2026q3 --rooftop-gw 32.6
+osm-grw run --quarter 2026q3
 ```
 
 See `docs/methodology.md` for the method and `docs/data_dictionary.md` for

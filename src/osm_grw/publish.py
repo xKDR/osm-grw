@@ -15,8 +15,6 @@ def _timeseries_upsert(path, row: dict) -> None:
     fieldnames = [
         "quarter",
         "total_gw_large_scale",
-        "rooftop_gw",
-        "total_gw_with_rooftop",
         "clusters",
         "run_date",
         "pbf",
@@ -47,8 +45,6 @@ def _report_markdown(ctx, report: dict, manifest: dict) -> str:
 | Measure | Value |
 |---|---|
 | Large-scale solar (satellite) | {report['total_gw_large_scale']:.3f} GW |
-| CEA rooftop adjustment | {report['rooftop_gw']:.3f} GW |
-| Total solar capacity | {report['total_gw_with_rooftop']:.3f} GW |
 | Clusters | {report['clusters']} |
 | Merged vector features | {report['merged_features']} |
 
@@ -60,9 +56,9 @@ Provenance:
 - Run date: {report['generated_at']}
 - Validation: {'passed' if report['passed'] else 'overridden'}
 
-The satellite estimate covers utility-scale projects visible in OpenStreetMap.
-It excludes rooftop solar, so the CEA rooftop series is added separately. It
-also cannot establish whether a detected plant is connected to the grid.
+The estimate covers utility-scale projects visible in OpenStreetMap. Rooftop
+solar and small-scale installations are out of scope, and the method cannot
+establish whether a detected plant is connected to the grid.
 
 ## Links
 
@@ -109,8 +105,6 @@ def run(ctx) -> dict:
         {
             "quarter": ctx.quarter,
             "total_gw_large_scale": report["total_gw_large_scale"],
-            "rooftop_gw": report["rooftop_gw"],
-            "total_gw_with_rooftop": report["total_gw_with_rooftop"],
             "clusters": report["clusters"],
             "run_date": time.strftime("%Y-%m-%d"),
             "pbf": (manifest.get("pbf") or {}).get("url", ""),

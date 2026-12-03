@@ -38,7 +38,7 @@ osm:
 crop:
   target_size: 4096
   # This is the padding used by the pipeline that produced the published
-  # September 2026 estimate (163.3 GW with rooftop). The paper text says 30%.
+  # September 2026 estimate (130.7 GW large-scale). The paper text says 30%.
   # Keep 0.50 to reproduce the released figures.
   padding_percent: 0.50
   min_padding_m: 750
@@ -47,11 +47,6 @@ capacity:
   # 68.69 MW/km2 for 2022 onwards, from Robinson et al. (2025).
   mw_per_km2: 68.69
   min_area_m2: 10000
-  # CEA rooftop solar is not visible to the satellite model. Update this from
-  # the CEA monthly release before each run, or pass --rooftop-gw. Set to 0 to
-  # report large-scale capacity only.
-  rooftop_gw: 32.6
-  rooftop_source: CEA renewable generation report, September 2026
 
 preflight:
   min_free_gb: 150
@@ -69,8 +64,7 @@ validation:
   # Optional reference for the published quarter. Applied only when the run
   # quarter matches.
   reference_quarter: 2026q3
-  reference_total_gw: 163.3
-  reference_rooftop_gw: 32.6
+  reference_total_gw: 130.7
   reference_tolerance_pct: 2.0
 
 publish:

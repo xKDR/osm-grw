@@ -36,9 +36,7 @@ Appended on every publish, one row per quarter.
 | Column | Meaning |
 |---|---|
 | `quarter` | e.g. `2026q3` |
-| `total_gw_large_scale` | Satellite estimate before rooftop |
-| `rooftop_gw` | CEA adjustment used for the run |
-| `total_gw_with_rooftop` | Sum of the two |
+| `total_gw_large_scale` | Satellite estimate of large-scale solar |
 | `clusters` | Number of clusters in the summary |
 | `run_date` | Publication date |
 | `pbf` | OSM extract URL |
@@ -60,4 +58,4 @@ Appended on every publish, one row per quarter.
 ## `runs/<quarter>/report.json`
 
 Validation output. Contains pass/fail per check, cluster counts, OSM feature
-count, large-scale capacity, rooftop adjustment and the rooftop-adjusted total.
+count and the large-scale capacity total.

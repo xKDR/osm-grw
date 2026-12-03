@@ -83,9 +83,9 @@ capacity_gw = capacity_mw / 1000
 onwards (Robinson et al., 2025). The paper's footnote gives the full schedule:
 51.5 MW/km2 before 2019, rising by 4.33 MW/km2 per year to a cap of 68.69.
 
-The satellite estimate excludes rooftop solar. We add the CEA rooftop series
-separately, because no satellite method in this pipeline observes rooftop
-installations.
+The satellite estimate covers large-scale projects only. Rooftop and
+small-scale installations are outside the scope of this pipeline, and no
+rooftop adjustment is applied.
 
 ## Calibration
 
@@ -101,7 +101,7 @@ Before publishing, the pipeline checks that:
 - OSM features, crops, predictions and vector polygons are non-empty;
 - fewer than 5% of Planet quads failed;
 - the merged capacity is positive;
-- for `2026q3`, the rooftop-adjusted total is within 2% of 163.3 GW.
+- for `2026q3`, the large-scale total is within 2% of 130.7 GW.
 
 A failed gate stops publication. `--skip-checks` overrides it and the report
 records that validation was overridden.

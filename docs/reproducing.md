@@ -4,17 +4,19 @@
 
 ```bash
 export PLANET_API_KEY=...
-osm-grw run --quarter 2026q3 --rooftop-gw 32.6
+osm-grw run --quarter 2026q3
 ```
 
-Expected output, matching the paper and blog:
+Expected output, matching the released large-scale series:
 
 | Quantity | Value |
 |---|---|
 | Large-scale solar | 130.748 GW |
-| CEA rooftop | 32.600 GW |
-| Total | 163.348 GW |
 | Clusters | 4,425 |
+
+The paper and blog add CEA's 32.6 GW rooftop series when comparing with
+official totals. This pipeline reports the satellite-measured large-scale
+figure only.
 
 Inputs resolved for this quarter:
 
@@ -23,7 +25,7 @@ Inputs resolved for this quarter:
 - Model: `solar_model.ckpt`, SHA-256
   `ecd76801e02f2f5e6843b6c0d6b0274c25f22af6527a72dd5515f3ea32cd72d5`
 
-The validation gate compares the rooftop-adjusted total with 163.3 GW at a 2%
+The validation gate compares the large-scale total with 130.7 GW at a 2%
 tolerance.
 
 ## December 2023 calibration
@@ -32,7 +34,7 @@ The paper's calibration run checks that this pipeline reproduces the published
 GRW estimate for December 2023 within 1.7%. Use:
 
 ```bash
-osm-grw run --quarter 2023q4 --rooftop-gw <CEA value for 2023q4>
+osm-grw run --quarter 2023q4
 ```
 
 Point `quarter` at the matching quarterly basemap when Planet still serves it.
@@ -42,7 +44,7 @@ archived imagery. Record the result in `runs/2023q4/report.json`.
 ## April 2026 point estimate
 
 ```bash
-osm-grw run --quarter 2026q2 --rooftop-gw <CEA value for 2026q2>
+osm-grw run --quarter 2026q2
 ```
 
 ## Runtime and storage

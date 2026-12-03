@@ -170,11 +170,8 @@ def run_pipeline(
     dry_run: bool = False,
     skip_checks: bool = False,
     keep_intermediates: bool = False,
-    rooftop_gw: float | None = None,
 ) -> dict:
     log = get_logger()
-    if rooftop_gw is not None:
-        cfg.setdefault("capacity", {})["rooftop_gw"] = float(rooftop_gw)
 
     year, qnum = resolve.resolve_quarter(quarter_arg)
     label = resolve.quarter_label(year, qnum)
@@ -255,10 +252,9 @@ def run_pipeline(
         log.info("Removed intermediate imagery, crops and predictions")
 
     log.info(
-        "Done: %s = %.3f GW large-scale, %.3f GW with rooftop",
+        "Done: %s = %.3f GW large-scale solar",
         label,
         report["total_gw_large_scale"],
-        report["total_gw_with_rooftop"],
     )
     return report
 
@@ -280,7 +276,7 @@ def status(cfg: dict) -> list[dict]:
             {
                 "quarter": path.name,
                 "stages": {name: entry.get("status") for name, entry in stages.items()},
-                "total_gw_with_rooftop": report.get("total_gw_with_rooftop"),
+                "total_gw_large_scale": report.get("total_gw_large_scale"),
                 "passed": report.get("passed"),
             }
         )

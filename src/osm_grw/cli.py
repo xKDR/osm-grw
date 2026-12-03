@@ -40,12 +40,6 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Keep imagery, crops and predictions after publishing",
     )
-    run_parser.add_argument(
-        "--rooftop-gw",
-        type=float,
-        default=None,
-        help="Override the CEA rooftop solar adjustment in GW",
-    )
 
     status_parser = subparsers.add_parser("status", help="Show run history")
     _add_common(status_parser)
@@ -93,7 +87,6 @@ def main(argv: list[str] | None = None) -> int:
                 dry_run=args.dry_run,
                 skip_checks=args.skip_checks,
                 keep_intermediates=args.keep_intermediates,
-                rooftop_gw=args.rooftop_gw,
             )
             return 0
         if args.command == "status":

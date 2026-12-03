@@ -6,14 +6,14 @@ and Microsoft's Global Renewables Watch (GRW) segmentation model. It extends
 the published GRW series, which stops at 2024 Q2, to the latest quarter.
 
 For September 2026 the pipeline estimates **130.7 GW of large-scale solar**.
-Adding CEA's 32.6 GW rooftop series gives **163.3 GW** in total, against
-171.1 GW reported by CEA and 129.0 GW in the CMIE Capex database.
+The paper adds CEA's 32.6 GW rooftop series when comparing with official
+totals; this release reports the satellite-measured large-scale figure only.
 
 - Paper: [Measurement of renewable energy capacity in India](https://www.xkdr.org/paper/measurement-of-renewable-energy-capacity-in-india), XKDR Working Paper 45.
 - Blog: [How much renewable energy capacity does India have?](https://blog.theleapjournal.org/2026/12/how-much-renewable-energy-capacity-does.html)
 
 This repository covers the satellite leg only. It does not ingest CEA or CMIE
-series, and it does not estimate wind capacity.
+series, does not adjust for rooftop solar, and does not estimate wind capacity.
 
 ## How it works
 
@@ -78,10 +78,8 @@ Each run writes `runs/<quarter>/state.json`, `manifest.json` and `report.json`.
 Published output lands in `outputs/<quarter>/`, and `outputs/latest` is a
 symlink to the newest quarter.
 
-The one manual input is the CEA rooftop series. Satellite imagery cannot see
-rooftop solar, so `capacity.rooftop_gw` (default 32.6 GW for 2026 Q3) must be
-updated from the CEA monthly release before each run, or passed as
-`--rooftop-gw`. Set it to 0 to report large-scale capacity only.
+The only input besides the Planet API key is the OSM extract, which is
+downloaded automatically.
 
 ## Outputs
 
@@ -115,9 +113,10 @@ scripts/            setup and cron wrappers
 - OSM coverage limits recall. A plant with no OSM polygon is not detected.
 - Satellite imagery shows that panels exist, not that they are connected to
   the grid.
-- The CEA rooftop adjustment is external and must be updated each quarter.
+- Rooftop and small-scale installations are out of scope. The pipeline does not
+  adjust for rooftop solar.
 - The paper reports a 30% buffer while the code that produced the published
-  figure uses 50%. This release keeps 50% so that `2026q3` reproduces 163.3 GW.
+  figure uses 50%. This release keeps 50% so that `2026q3` reproduces 130.7 GW.
   Both values are configurable in `config/defaults.yml`.
 - `capacity.mw_per_km2` is 68.69. An earlier prototype used 65.9; that value is
   not used here.
