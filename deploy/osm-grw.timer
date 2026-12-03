@@ -1,0 +1,12 @@
+[Unit]
+Description=Weekly check for a new OSM-GRW quarter
+
+[Timer]
+# Planet quarterly basemaps appear a few weeks after quarter end. A weekly
+# check is harmless: the run exits with status 3 until data is available.
+OnCalendar=Mon 02:00
+Persistent=true
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target

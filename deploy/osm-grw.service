@@ -1,0 +1,16 @@
+[Unit]
+Description=OSM-GRW quarterly solar capacity measurement
+Documentation=https://github.com/xkdr/osm-grw
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Replace with the checkout path on the server.
+WorkingDirectory=/home/rounak.hande/Documents/osm_grw
+# Optional; the file must not be world-readable.
+EnvironmentFile=-/home/rounak.hande/Documents/osm_grw/.env
+ExecStart=/usr/bin/env bash scripts/run_latest.sh
+Nice=10
+IOSchedulingClass=best-effort
+TimeoutStartSec=48h

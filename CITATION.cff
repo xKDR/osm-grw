@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the software and the accompanying paper."
+type: software
+title: "OSM-GRW: measuring utility-scale solar capacity in India"
+version: 1.0.0
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/xkdr/osm-grw"
+authors:
+  - family-names: Hande
+    given-names: Rounak
+  - family-names: Narain
+    given-names: Utkarsh
+  - family-names: Shah
+    given-names: Ajay
+references:
+  - type: report
+    title: "Measurement of renewable energy capacity in India"
+    authors:
+      - family-names: Hande
+        given-names: Rounak
+      - family-names: Narain
+        given-names: Utkarsh
+      - family-names: Shah
+        given-names: Ajay
+    year: 2026
+    institution:
+      name: XKDR Forum
+    number: 45
+    url: "https://www.xkdr.org/paper/measurement-of-renewable-energy-capacity-in-india"
+  - type: webpage
+    title: "How much renewable energy capacity does India have?"
+    authors:
+      - family-names: Hande
+        given-names: Rounak
+      - family-names: Narain
+        given-names: Utkarsh
+      - family-names: Shah
+        given-names: Ajay
+    year: 2026
+    url: "https://blog.theleapjournal.org/2026/12/how-much-renewable-energy-capacity-does.html"

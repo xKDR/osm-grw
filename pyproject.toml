@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osm-grw"
+version = "1.0.0"
+description = "Measure utility-scale solar capacity in India from OpenStreetMap and PlanetScope imagery with the GRW model"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = { text = "MIT" }
+authors = [
+  { name = "Rounak Hande" },
+  { name = "Utkarsh Narain" },
+  { name = "Ajay Shah" },
+]
+dependencies = [
+  "geopandas>=0.14",
+  "pandas>=2.0",
+  "numpy>=1.24",
+  "rasterio>=1.3",
+  "shapely>=2.0",
+  "fiona>=1.9",
+  "requests>=2.31",
+  "PyYAML>=6.0",
+  "tqdm>=4.66",
+]
+
+[project.scripts]
+osm-grw = "osm_grw.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+include-package-data = true

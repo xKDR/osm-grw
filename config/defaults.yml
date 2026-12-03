@@ -1,0 +1,79 @@
+# Default configuration for the OSM-GRW pipeline.
+# Every value here can be overridden by passing --config path/to/config.yml.
+# Secrets are never stored here. Set PLANET_API_KEY in the environment.
+
+quarter: latest
+
+paths:
+  data_dir: data
+  upstream_dir: vendor/global-renewables-watch
+  runs_dir: runs
+  outputs_dir: outputs
+
+planet:
+  basemaps_url: https://api.planet.com/basemaps/v1/mosaics
+  request_timeout: 60
+  max_workers: 4
+  # Quarterly basemaps usually appear a few weeks after quarter end.
+  # A run exits with status 3 while the target quarter is not yet published.
+
+pbf:
+  # Dated Geofabrik extracts are published at month starts. The resolver tries
+  # the last month of the quarter first (2026q3 -> india-260901.osm.pbf).
+  url_template: https://download.geofabrik.de/asia/india-{date}.osm.pbf
+  fallback_url: https://download.geofabrik.de/asia/india-latest.osm.pbf
+  # Warn when the fallback is used because a dated snapshot is unavailable.
+  allow_fallback: true
+
+osm:
+  boundary_buffer_deg: 0.02
+  tags:
+    - power=plant
+    - power=generator
+    - plant:source=solar
+    - generator:source=solar
+    - generator:method=photovoltaic
+    - generator:type=solar_photovoltaic_panel
+
+crop:
+  target_size: 4096
+  # This is the padding used by the pipeline that produced the published
+  # September 2026 estimate (163.3 GW with rooftop). The paper text says 30%.
+  # Keep 0.50 to reproduce the released figures.
+  padding_percent: 0.50
+  min_padding_m: 750
+
+capacity:
+  # 68.69 MW/km2 for 2022 onwards, from Robinson et al. (2025).
+  mw_per_km2: 68.69
+  min_area_m2: 10000
+  # CEA rooftop solar is not visible to the satellite model. Update this from
+  # the CEA monthly release before each run, or pass --rooftop-gw. Set to 0 to
+  # report large-scale capacity only.
+  rooftop_gw: 32.6
+  rooftop_source: CEA renewable generation report, September 2026
+
+preflight:
+  min_free_gb: 150
+  python_max_minor: 13
+
+inference:
+  model_relative_path: models/solar_model.ckpt
+  batch_size: 2
+  gpu: -1
+  workers: 0
+
+validation:
+  min_osm_features: 100
+  max_capacity_change_pct: 25
+  # Optional reference for the published quarter. Applied only when the run
+  # quarter matches.
+  reference_quarter: 2026q3
+  reference_total_gw: 163.3
+  reference_rooftop_gw: 32.6
+  reference_tolerance_pct: 2.0
+
+publish:
+  report_title: OSM-GRW solar capacity estimate
+  paper_url: https://www.xkdr.org/paper/measurement-of-renewable-energy-capacity-in-india
+  blog_url: https://blog.theleapjournal.org/2026/12/how-much-renewable-energy-capacity-does.html

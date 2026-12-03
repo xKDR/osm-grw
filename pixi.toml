@@ -1,0 +1,31 @@
+[workspace]
+channels = ["conda-forge"]
+name = "osm-grw"
+platforms = ["linux-64"]
+version = "1.0.0"
+
+[tasks]
+run = "python -m osm_grw.cli run --quarter latest"
+dry-run = "python -m osm_grw.cli run --quarter latest --dry-run"
+status = "python -m osm_grw.cli status"
+
+[dependencies]
+gdal = "*"
+python = "<3.13"
+pip = "*"
+osmium-tool = ">=1.19.0,<2"
+pyyaml = "*"
+requests = "*"
+
+[pypi-dependencies]
+osm-grw = { path = ".", editable = true }
+loguru = "*"
+torchgeo = { version = "<0.8", extras = ["all"] }
+jupyter = "*"
+mercantile = ">=1.2"
+pandas = "*"
+utm = "*"
+geopandas = "*"
+pyarrow = "*"
+pydantic = "<3"
+tensorboard = "*"
