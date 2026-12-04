@@ -46,9 +46,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p website/data
-          if ! gh release download "data-${{ steps.quarter.outputs.quarter }}" \
+          if gh release download "data-${{ steps.quarter.outputs.quarter }}" \
             --pattern india_solar_clusters.geojson \
             --dir website/data --clobber; then
+            mv website/data/india_solar_clusters.geojson website/data/solar_clusters.geojson
+          else
             echo "::warning::Release asset missing; using the simplified preview as the map layer."
             cp website/data/solar_clusters_simplified.geojson website/data/solar_clusters.geojson
           fi
