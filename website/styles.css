@@ -593,6 +593,13 @@ footer.footer {
 }
 
 /* Small screens */
+/* Map fallback note */
+.map-fallback-note {
+  margin: 0.75rem 0 1.5rem;
+  font-size: 13px;
+  color: var(--grey);
+}
+
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: 1fr;

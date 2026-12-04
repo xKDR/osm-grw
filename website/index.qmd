@@ -6,7 +6,11 @@ subtitle: "A quarterly satellite measure built from OpenStreetMap and PlanetScop
 ```{python}
 #| echo: false
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(".").resolve()))
+import _map  # noqa: E402
 
 import geopandas as gpd
 import pandas as pd
@@ -229,12 +233,31 @@ if preview_path.exists():
         paper_bgcolor="#f2f1f0",
         font=dict(family="Montserrat, sans-serif", size=12, color="#000000"),
     )
-    display(HTML(to_html(fig, include_plotlyjs=False, full_html=False)))
+    main_html = to_html(fig, include_plotlyjs=False, full_html=False)
+    display(HTML(f'<div id="preview-map-main">{main_html}</div>'))
+
+    fallback = _map.fallback_figure(
+        clusters,
+        "data/solar_clusters_simplified.geojson",
+        height=520,
+        marker_size=marker_size,
+        zmax=zmax,
+    )
+    display(
+        HTML(
+            _map.fallback_block(
+                fallback,
+                main_id="preview-map-main",
+                fallback_id="preview-map-fallback",
+            )
+        )
+    )
 else:
     print("Map data is not available yet.")
 ```
 
 [Open the full map](map.qmd){.btn .btn-primary} with exact polygons and all clusters.
+If the preview above does not load, open the [simplified map](?fallback=1).
 
 ## Largest clusters
 
