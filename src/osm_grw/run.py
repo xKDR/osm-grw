@@ -15,7 +15,15 @@ from pathlib import Path
 
 from . import config as cfgmod
 from . import publish, resolve, validate
-from .utils import RunState, disk_free_gb, ensure_dir, get_logger, human_gb, write_json
+from .utils import (
+    RunState,
+    disk_free_gb,
+    ensure_dir,
+    get_logger,
+    human_gb,
+    sha256_file,
+    write_json,
+)
 
 MIN_PYTHON = (3, 10)
 REQUIRED_PACKAGES = ("geopandas", "rasterio", "shapely", "pandas", "fiona", "requests", "yaml")
@@ -36,7 +44,6 @@ STAGES = [
     ("imagery", "osm_grw.fetch_imagery"),
     ("crops", "osm_grw.make_crops"),
     ("inference", "osm_grw.run_inference"),
-    ("capacity", "osm_grw.estimate_capacity"),
 ]
 
 
@@ -104,12 +111,20 @@ def _resolve(ctx: Context) -> dict:
         pbf = resolve.resolve_pbf(ctx.cfg, ctx.quarter_tuple, session=session, log=ctx.log)
     finally:
         session.close()
+    model_path = cfgmod.root_path(ctx.cfg, "paths.upstream_dir") / cfgmod.get(
+        ctx.cfg, "inference.model_relative_path"
+    )
+    model = {"path": str(model_path)}
+    if model_path.exists():
+        model["sha256"] = sha256_file(model_path)
+
     payload = {
         "quarter": ctx.quarter,
         "resolved_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "publication_date": time.strftime("%Y-%m-%d"),
         "mosaic": mosaic,
         "pbf": pbf,
+        "model": model,
         "config_hash": ctx.cfg.get("_hash"),
         "version": _version(),
     }
@@ -237,6 +252,19 @@ def run_pipeline(
         state.mark("polygonize", duration_s=round(time.time() - started, 1), **result)
     else:
         log.info("Skipping polygonize (already complete)")
+
+    if force or not state.is_done("capacity"):
+        started = time.time()
+        log.info("=== Stage: capacity ===")
+        try:
+            module = importlib.import_module("osm_grw.estimate_capacity")
+            result = module.run(ctx)
+        except Exception as exc:
+            state.mark("capacity", status="failed", error=str(exc))
+            raise
+        state.mark("capacity", duration_s=round(time.time() - started, 1), **(result or {}))
+    else:
+        log.info("Skipping capacity (already complete)")
 
     report = validate.run(ctx)
     state.mark("validate", passed=report["passed"])

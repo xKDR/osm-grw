@@ -1,9 +1,5 @@
-# GeoJSON is text but should be diffed carefully.
-*.geojson text eol=lf
-
-# Released vector outputs exceed GitHub's normal file size comfort zone.
-# Requires `git lfs install` before the first commit.
-outputs/**/*.geojson filter=lfs diff=lfs merge=lfs -text
+# GeoJSON is text but should not be diffed line by line.
+*.geojson -text
 
 *.tif binary
 *.tiff binary

@@ -23,6 +23,7 @@ def run(ctx) -> dict:
     target_size = cfgmod.get(cfg, "crop.target_size", 4096)
     padding = cfgmod.get(cfg, "crop.padding_percent", 0.50)
     min_padding = cfgmod.get(cfg, "crop.min_padding_m", 750)
+    max_crops = int(cfgmod.get(cfg, "crop.max_crops", 0) or 0)
 
     osm_gdf = gpd.read_file(osm_path)
     if osm_gdf.crs is None:
@@ -46,6 +47,8 @@ def run(ctx) -> dict:
 
     written = 0
     for tif in tifs:
+        if max_crops and written >= max_crops:
+            break
         output = crop_dir / f"crop_{tif.name}"
         if output.exists():
             written += 1

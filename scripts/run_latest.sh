@@ -5,17 +5,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 mkdir -p runs
-if [ -f .env ]; then
-  set -a
-  # shellcheck disable=SC1091
-  source .env
-  set +a
-fi
 
 {
   echo "===== $(date -Is) starting latest-quarter run ====="
-  "${PYTHON_BIN:-python}" -m osm_grw.cli run --quarter latest
+  set +e
+  bash scripts/with_env.sh python -m osm_grw.cli run --quarter latest
   code=$?
+  set -e
   echo "===== $(date -Is) finished with exit $code ====="
   exit $code
 } >> runs/cron.log 2>&1

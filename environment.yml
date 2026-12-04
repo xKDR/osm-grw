@@ -6,6 +6,7 @@ dependencies:
   - python<3.13
   - pip
   - osmium-tool>=1.19.0,<2
+  - quarto
   - pip:
       - -e .
       - loguru
@@ -20,3 +21,4 @@ dependencies:
       - tensorboard
       - PyYAML
       - requests
+      - plotly>=5.24

@@ -1,0 +1,22 @@
+{
+  "quarter": "2026q3",
+  "publication_date": "2026-12-03",
+  "mosaic": {
+    "id": "af6922ea-11bb-4f3d-97b8-573ee7a4065e",
+    "name": "global_quarterly_2026q3_mosaic",
+    "first_acquired": "2026-07-01T00:00:00.000Z",
+    "last_acquired": "2026-10-01T00:00:00.000Z",
+    "quarter": "2026q3"
+  },
+  "pbf": {
+    "url": "https://download.geofabrik.de/asia/india-260901.osm.pbf",
+    "label": "2026-09-01",
+    "fallback": false
+  },
+  "model": {
+    "path": "vendor/global-renewables-watch/models/solar_model.ckpt",
+    "sha256": "ecd76801e02f2f5e6843b6c0d6b0274c25f22af6527a72dd5515f3ea32cd72d5"
+  },
+  "config_hash": "legacy-import",
+  "version": "1.1.0"
+}

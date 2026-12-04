@@ -1,0 +1,96 @@
+---
+title: "Solar clusters"
+subtitle: "Exact detected polygons, coloured by capacity"
+---
+
+```{python}
+#| echo: false
+from pathlib import Path
+
+import geopandas as gpd
+import plotly.graph_objects as go
+from IPython.display import HTML, display
+from plotly.io import to_html
+
+path = Path("data/solar_clusters.geojson")
+if not path.exists():
+    path = Path("data/solar_clusters_simplified.geojson")
+
+clusters = gpd.read_file(path)
+zmax = float(clusters["capacity_gw"].quantile(0.99)) or 1.0
+center = {"lat": 22.0, "lon": 80.0}
+marker_size = 3 + 12 * (clusters["capacity_gw"] / zmax).clip(0, 1).pow(0.5)
+```
+
+Each polygon is a dissolved detection cluster. Colour is capacity in GW; the
+colour scale is clipped at the 99th percentile so the largest clusters do not
+wash out the rest. Markers show every cluster at national scale; zoom in for
+the exact polygons. Hover a polygon for state, capacity, area and coordinates.
+
+```{python}
+#| echo: false
+#| output: asis
+
+base = dict(
+    geojson="data/solar_clusters.geojson" if Path("data/solar_clusters.geojson").exists() else "data/solar_clusters_simplified.geojson",
+    featureidkey="properties.cluster_id",
+    colorscale="Viridis",
+    zmin=0,
+    zmax=zmax,
+    marker_opacity=0.78,
+    marker_line_width=0,
+    colorbar=dict(title="GW"),
+    hovertemplate=(
+        "<b>Cluster %{location}</b><br>"
+        "State: %{customdata[0]}<br>"
+        "Capacity: %{z:.3f} GW<br>"
+        "Area: %{customdata[1]:.2f} km²<br>"
+        "Lat: %{customdata[2]:.5f}<br>"
+        "Lon: %{customdata[3]:.5f}<extra></extra>"
+    ),
+)
+
+fig = go.Figure()
+fig.add_trace(
+    go.Choroplethmap(
+        locations=clusters["cluster_id"],
+        z=clusters["capacity_gw"],
+        customdata=clusters[["state", "area_sq_km", "latitude", "longitude"]],
+        **base,
+    )
+)
+fig.add_trace(
+    go.Scattermap(
+        lat=clusters["latitude"],
+        lon=clusters["longitude"],
+        mode="markers",
+        marker=dict(
+            size=marker_size,
+            color=clusters["capacity_gw"],
+            colorscale="Viridis",
+            cmin=0,
+            cmax=zmax,
+            opacity=0.9,
+        ),
+        customdata=clusters[["state", "area_sq_km", "capacity_gw"]],
+        hoverinfo="skip",
+        name="Clusters",
+        showlegend=False,
+    )
+)
+
+fig.update_layout(
+    map_style="carto-positron",
+    map_zoom=3.8,
+    map_center=center,
+    height=720,
+    margin=dict(l=0, r=0, t=40, b=0),
+    paper_bgcolor="#f2f1f0",
+    font=dict(family="Montserrat, sans-serif", size=12, color="#000000"),
+)
+display(HTML(to_html(fig, include_plotlyjs=False, full_html=False)))
+```
+
+The full-resolution data is in the [latest release](data.qmd). The map layer is
+generated from the exact cluster polygons; the home page uses a simplified
+preview to load quickly.

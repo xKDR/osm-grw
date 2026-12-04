@@ -1,0 +1,131 @@
+---
+title: "Data"
+subtitle: "Quarterly releases, checksums and field definitions"
+---
+
+```{python}
+#| echo: false
+from pathlib import Path
+
+import pandas as pd
+from IPython.display import HTML, display
+
+path = Path("data/timeseries.csv")
+if path.exists():
+    ts = pd.read_csv(path)
+else:
+    ts = pd.DataFrame()
+```
+
+## Latest release
+
+```{python}
+#| echo: false
+#| output: asis
+
+if ts.empty:
+    print("No releases yet.")
+else:
+    latest = ts.sort_values("quarter").iloc[-1]
+    quarter = str(latest["quarter"])
+    label = quarter.replace("q", " Q")
+    url = f"https://github.com/xkdr/osm-grw/releases/tag/data-{quarter}"
+    display(
+        HTML(f'<a class="btn btn-primary" href="{url}">Download {label} data release</a>')
+    )
+```
+
+Each release contains:
+
+- `india_grw.geojson` — merged detection polygons
+- `india_solar_clusters.geojson` — dissolved clusters with capacity
+- `india_solar_summary.csv` — one row per cluster
+- `report.md` — headline numbers and provenance
+- `manifest.json` — resolved inputs and model checksum
+- `checksums.txt` — SHA-256 checksums
+
+## Release history
+
+```{python}
+#| echo: false
+#| output: asis
+
+if ts.empty:
+    print("No releases yet.")
+else:
+    table = ts.sort_values("quarter", ascending=False).copy()
+    table["release"] = table["quarter"].map(
+        lambda q: (
+            f'<a href="https://github.com/xkdr/osm-grw/releases/tag/data-{q}">'
+            f'{q.replace("q", " Q")}</a>'
+        )
+    )
+    table["GW"] = table["total_gw_large_scale"].map(lambda value: f"{value:.3f}")
+    table["clusters"] = table["clusters"].map(lambda value: f"{int(value):,}")
+    table["area_km2"] = table["area_sq_km"].map(lambda value: f"{value:,.1f}")
+    table["run_date"] = pd.to_datetime(table["run_date"]).dt.strftime("%d %b %Y")
+    table = table[["release", "GW", "clusters", "area_km2", "run_date"]]
+    table.columns = ["Quarter", "GW", "Clusters", "km²", "Published"]
+    display(HTML(table.to_html(index=False, escape=False, classes="table table-sm")))
+```
+
+## Fields
+
+### `india_solar_summary.csv`
+
+| Column | Meaning |
+|---|---|
+| `cluster_id` | Sequential identifier within the quarter |
+| `state` | State or union territory from the boundary join |
+| `area_sq_km` | Projected cluster area |
+| `capacity_gw` | `area_sq_km * year_factor / 1000` (see capacity factors below) |
+| `latitude`, `longitude` | Cluster centroid, EPSG:4326 |
+| `vector_file` | Source per-crop vector file(s) |
+
+### `india_solar_clusters.geojson`
+
+Dissolved cluster polygons with `cluster_id`, `state`, `area_sq_km`,
+`capacity_gw`, `latitude` and `longitude`. Geometry is EPSG:4326.
+
+### `india_grw.geojson`
+
+Merged detection polygons before dissolving. Properties are `filename`,
+`area`, `indiv_area` and `source_file`.
+
+## Capacity factors
+
+`capacity_gw` is detected panel area multiplied by a year-specific nameplate
+density. These are multiplication factors applied to area, not capacity
+utilisation factors or plant load factors.
+
+| Year | Factor (MW/km²) |
+|---|---|
+| 2018 | 51.5 |
+| 2019 | 55.8 |
+| 2020 | 60.09 |
+| 2021 | 64.4 |
+| 2022 | 68.69 |
+| 2023 | 68.69 |
+| 2024 | 68.69 |
+
+The factor is chosen from the calendar year of the quarter. Years before 2019
+use 51.5 MW/km²; years after 2024 use 68.69 MW/km². The 2026 quarters therefore
+use 68.69 MW/km².
+
+The table is from the [Global Renewables Watch FAQ](https://www.globalrenewableswatch.org/faq),
+which treats the first year a farm is detected as its construction year. OSM-GRW
+uses the quarter year as a proxy because it does not track first detection.
+
+## Licence and citation
+
+Data is released under CC BY 4.0. OSM data is ODbL; Planet imagery keeps
+Planet's terms; the GRW model is MIT. See `DATA-LICENSE` in the repository.
+
+```bibtex
+@software{osmgrw2026,
+  title  = {OSM-GRW: measuring utility-scale solar capacity in India},
+  author = {Hande, Rounak and Narain, Utkarsh and Shah, Ajay},
+  year   = {2026},
+  url    = {https://github.com/xkdr/osm-grw}
+}
+```

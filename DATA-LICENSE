@@ -1,5 +1,6 @@
-Data in this repository (the files under data/ and outputs/) is released under
-the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+Data in this repository (the files under data/, outputs/ and website/data/) and
+the quarterly GitHub Releases are released under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0).
 
 You are free to share and adapt the data for any purpose, provided you give
 appropriate credit, link to the licence, and indicate changes.
@@ -18,3 +19,9 @@ Underlying sources keep their own terms:
 - PlanetScope imagery: Planet Labs PBC licence terms
 - Global Renewables Watch model and weights: MIT, Microsoft
 - Geofabrik OSM extracts: Geofabrik terms of use
+
+The detected polygons are derived from PlanetScope imagery and an OSM spatial
+prior. Before redistributing full-resolution polygons, confirm that Planet's
+Basemaps terms permit public redistribution of derived vector data. If they do
+not, publish aggregate tables and centroids only, and keep the full polygons
+internal.

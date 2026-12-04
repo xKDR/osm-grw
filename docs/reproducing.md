@@ -3,9 +3,10 @@
 ## September 2026 quarter
 
 ```bash
-export PLANET_API_KEY=...
-osm-grw run --quarter 2026q3
+make QUARTER=2026q3
 ```
+
+The first run prompts for the Planet API key and saves it to `.env`.
 
 Expected output, matching the released large-scale series:
 
@@ -34,7 +35,7 @@ The paper's calibration run checks that this pipeline reproduces the published
 GRW estimate for December 2023 within 1.7%. Use:
 
 ```bash
-osm-grw run --quarter 2023q4
+make QUARTER=2023q4
 ```
 
 Point `quarter` at the matching quarterly basemap when Planet still serves it.
@@ -44,8 +45,19 @@ archived imagery. Record the result in `runs/2023q4/report.json`.
 ## April 2026 point estimate
 
 ```bash
-osm-grw run --quarter 2026q2
+make QUARTER=2026q2
 ```
+
+## Trial run
+
+To check the environment and plumbing without downloading a full quarter:
+
+```bash
+make TRIAL=1
+```
+
+This uses `config/trial.yml`, downloads at most 10 Planet quads, and disables
+the published-quarter reference gate. It is intended for a disposable copy.
 
 ## Runtime and storage
 
@@ -61,10 +73,10 @@ Use `--keep-intermediates` to retain them.
 ## Rerunning parts
 
 ```bash
-osm-grw status
-osm-grw validate --quarter 2026q3
-osm-grw publish --quarter 2026q3
-osm-grw run --quarter 2026q3 --force
+make status
+make validate QUARTER=2026q3
+make publish QUARTER=2026q3
+make run QUARTER=2026q3 FORCE=1
 ```
 
 A normal rerun skips stages recorded as `done` in `runs/<quarter>/state.json`.

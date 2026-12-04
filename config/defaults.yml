@@ -14,6 +14,11 @@ planet:
   basemaps_url: https://api.planet.com/basemaps/v1/mosaics
   request_timeout: 60
   max_workers: 4
+  # Optional cap for trial/debug runs. 0 means no limit.
+  max_quads: 0
+  # Planet quarterly mosaics can include a few days on either side of the
+  # quarter boundary. Allow a small grace window when validating the window.
+  mosaic_grace_days: 7
   # Quarterly basemaps usually appear a few weeks after quarter end.
   # A run exits with status 3 while the target quarter is not yet published.
 
@@ -42,9 +47,29 @@ crop:
   # Keep 0.50 to reproduce the released figures.
   padding_percent: 0.50
   min_padding_m: 750
+  # Optional cap for trial/debug runs. 0 means no limit.
+  max_crops: 0
 
 capacity:
-  # 68.69 MW/km2 for 2022 onwards, from Robinson et al. (2025).
+  # Nameplate density used to convert detected panel area (km2) to capacity
+  # (MW). These are multiplication factors, not capacity utilisation factors.
+  # The table is from the Global Renewables Watch FAQ:
+  # https://www.globalrenewableswatch.org/faq
+  # The FAQ keys the density to the first year a farm is detected, which it
+  # treats as the construction year. OSM-GRW does not track first detection,
+  # so the pipeline uses the quarter year as a proxy. For 2022+ quarters this
+  # is 68.69 MW/km2.
+  # Values: 51.5 (2018), 55.8 (2019), 60.09 (2020), 64.4 (2021), 68.69 (2022-).
+  # Years before 2019 use 51.5; years after 2024 use 68.69.
+  year_factors:
+    2018: 51.5
+    2019: 55.8
+    2020: 60.09
+    2021: 64.4
+    2022: 68.69
+    2023: 68.69
+    2024: 68.69
+  # Legacy flat fallback, used only if year_factors is removed.
   mw_per_km2: 68.69
   min_area_m2: 10000
 
@@ -71,3 +96,13 @@ publish:
   report_title: OSM-GRW solar capacity estimate
   paper_url: https://www.xkdr.org/paper/measurement-of-renewable-energy-capacity-in-india
   blog_url: https://blog.theleapjournal.org/2026/12/how-much-renewable-energy-capacity-does.html
+
+site:
+  output_dir: website/data
+  # The home page uses a simplified preview; the map page uses the exact
+  # cluster layer downloaded from the GitHub Release.
+  simplify_m: 250
+  exact_decimals: 5
+  top_n: 20
+  # Optional: generate a static PNG preview with Plotly + Kaleido.
+  static_preview: false

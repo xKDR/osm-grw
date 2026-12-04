@@ -1,0 +1,102 @@
+---
+title: "Method"
+subtitle: "How the OSM-GRW extension works"
+---
+
+The Global Renewables Watch (GRW) dataset applies a segmentation model to
+satellite imagery and converts detected panel area to capacity. Its first-stage
+model has high recall and low precision: run over a whole country, it labels
+dark surfaces such as rivers as solar panels. Its published series stops at
+2024 Q2. The paper needed a series that ran further, and Microsoft released the
+model but not the [second-stage support vector machine](https://arxiv.org/abs/2503.14860)
+that removes those false positives.
+
+OSM-GRW replaces the missing filter with a spatial prior from OpenStreetMap. We
+only look where OSM says there is a solar project. This raises precision at the
+cost of recall: a project absent from OSM is missed.
+
+```{mermaid}
+flowchart TD
+  A[OSM solar polygons] --> B[Buffer 50%]
+  B --> C[PlanetScope quarterly basemap]
+  C --> D[4096 x 4096 crops]
+  D --> E[GRW solar model]
+  E --> F[Polygonize >= 10,000 m2]
+  F --> G[Dissolve and capacity]
+  G --> H[CSV, GeoJSON, map]
+```
+
+## Steps
+
+1. **Target quarter and inputs.** Resolve the latest complete quarter, a Planet
+   quarterly basemap whose acquisition window lies inside the quarter, and a
+   dated Geofabrik OSM extract. Both choices are recorded in `manifest.json`.
+2. **OSM solar polygons.** Keep features tagged with `power=plant`,
+   `power=generator`, `plant:source=solar`, `generator:source=solar`,
+   `generator:method=photovoltaic` or `generator:type=solar_photovoltaic_panel`.
+   Drop wind, keep polygons, repair invalid geometry, deduplicate and clip to
+   India.
+3. **Imagery.** List PlanetScope quads intersecting India, keep those that
+   intersect an OSM polygon, and download them as quarterly basemap tiles.
+4. **Cropping.** Pad each OSM footprint by 50% of its width and height, with a
+   750 m floor, and write a 4096 x 4096 GeoTIFF.
+5. **Inference.** Run the GRW solar checkpoint on each crop. Because the model
+   only sees candidate project sites, its low precision has limited room to
+   hurt.
+6. **Polygonisation.** Polygonise predictions at the native resolution with a
+   minimum area of 10,000 m², matching the GRW detection threshold. Dissolve
+   overlapping detections from adjacent crops.
+7. **Capacity.** Convert area to capacity:
+
+$$
+\text{area\_sq\_km} = \frac{\text{projected area in m}^2}{10^6}
+$$
+
+$$
+\text{capacity\_gw} = \frac{\text{area\_sq\_km} \times \text{factor for the quarter's year}}{1000}
+$$
+
+The multiplication factor is a nameplate density in MW per km². It changes by
+year:
+
+| Year | Factor (MW/km²) |
+|---|---|
+| 2018 | 51.5 |
+| 2019 | 55.8 |
+| 2020 | 60.09 |
+| 2021 | 64.4 |
+| 2022 | 68.69 |
+| 2023 | 68.69 |
+| 2024 | 68.69 |
+
+These are multiplication factors applied to detected panel area, not capacity
+utilisation factors or plant load factors. Years before 2019 use 51.5 MW/km²;
+years after 2024 use 68.69 MW/km².
+
+The table and interpolation are from the
+[Global Renewables Watch FAQ](https://www.globalrenewableswatch.org/faq). The
+FAQ scales from 30 MW/km² in 2013 to 69 MW/km² in 2022, about 4.33 MW/km² per
+year, and treats the first year a farm is detected as its construction year.
+OSM-GRW does not track first detection, so it uses the calendar year of the
+quarter as a proxy. For 2022 and later quarters this is 68.69 MW/km².
+
+The arXiv paper's text gives 65.9 MW/km² for 2022–2024; the official FAQ gives
+68.69 MW/km², which this release uses for the published 130.7 GW estimate.
+
+## Calibration
+
+The same procedure applied to December 2023 reproduces the published GRW
+estimate within 1.7%. This is a replication check of the GRW method; it says
+nothing about accuracy against metered installed capacity.
+
+## Limitations
+
+- Recall depends on OSM coverage and tagging quality.
+- Capacity is inferred from panel area, not nameplate data.
+- Imagery cannot establish grid connection.
+- Rooftop and small-scale installations are not observed.
+- The model is trained on imagery similar to PlanetScope quarterly basemaps;
+  other sensors are out of scope.
+
+See [`docs/methodology.md`](https://github.com/xkdr/osm-grw/blob/main/docs/methodology.md)
+for the full technical note.

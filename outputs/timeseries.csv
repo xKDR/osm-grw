@@ -1,2 +1,2 @@
-quarter,total_gw_large_scale,clusters,run_date,pbf,mosaic,config_hash
-2026q3,130.7478,4425,2026-12-03,https://download.geofabrik.de/asia/india-260901.osm.pbf,"PlanetScope quarterly basemap, 2026 Q3",legacy-import
+quarter,total_gw_large_scale,clusters,area_sq_km,run_date,pbf,mosaic,config_hash,validation_passed
+2026q3,130.7478,4425,1903.4477,2026-12-03,https://download.geofabrik.de/asia/india-260901.osm.pbf,"PlanetScope quarterly basemap, 2026 Q3",legacy-import,True

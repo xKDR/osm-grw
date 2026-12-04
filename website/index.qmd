@@ -1,0 +1,266 @@
+---
+title: "India's utility-scale solar capacity"
+subtitle: "A quarterly satellite measure built from OpenStreetMap and PlanetScope imagery"
+---
+
+```{python}
+#| echo: false
+import json
+from pathlib import Path
+
+import geopandas as gpd
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import HTML, display
+from plotly.io import to_html
+
+latest = json.loads(Path("data/latest.json").read_text())
+quarter_label = str(latest["quarter"]).replace("q", " Q")
+published = pd.to_datetime(latest["run_date"])
+published_label = f"{published.day} {published.strftime('%b %Y')}"
+history = pd.DataFrame(latest["history"])
+history["date"] = pd.to_datetime(history["date"])
+states = pd.DataFrame(latest["state_totals"])
+top = pd.DataFrame(latest["top_clusters"])
+```
+
+::: {.hero}
+::: {.hero-main}
+### Latest quarter: `{python} quarter_label`
+
+::: {.metric}
+`{python} f"{latest['total_gw_large_scale']:.1f}"` <span>GW</span>
+:::
+
+::: {.metric-label}
+large-scale solar, satellite-measured
+:::
+:::
+
+::: {.hero-side}
+::: {.stat}
+**`{python} f"{latest['clusters']:,}"`** detected clusters
+:::
+
+::: {.stat}
+**`{python} f"{latest['area_sq_km']:,.1f}"`** km² of panels
+:::
+
+::: {.stat}
+**`{python} published_label`** published
+:::
+:::
+:::
+
+OSM-GRW extends the Global Renewables Watch series, whose published data stops
+in 2024. The paper needed a current series, and Microsoft's release did not
+include the second-stage filter that removes false positives, so we use
+OpenStreetMap solar polygons as a spatial prior. We run the GRW model only at
+those candidate sites and convert the detected panel area to capacity with a
+year-specific multiplication factor: 51.5 MW/km² before 2019, rising to
+68.69 MW/km² from 2022 onwards (see [Method](method.qmd)).
+
+```{python}
+#| echo: false
+#| output: asis
+
+grw = history[history["series"] == "GRW"].sort_values("date")
+osm = history[history["series"] == "OSM-GRW"].sort_values("date")
+extension = osm[osm["date"] >= pd.Timestamp("2026-04-01")]
+
+fig = go.Figure()
+fig.add_trace(
+    go.Scatter(
+        x=grw["date"],
+        y=grw["gw"],
+        mode="lines",
+        name="GRW (published)",
+        line=dict(color="#000000", width=2),
+        hovertemplate="%{x|%Y-%m}<br>%{y:.1f} GW<extra>GRW</extra>",
+    )
+)
+fig.add_trace(
+    go.Scatter(
+        x=osm["date"],
+        y=osm["gw"],
+        mode="markers",
+        name="OSM-GRW point estimates",
+        marker=dict(
+            color="#f57d6a",
+            size=9,
+            symbol="diamond",
+            line=dict(color="#000000", width=1),
+        ),
+        hovertemplate="%{x|%Y-%m}<br>%{y:.2f} GW<extra>OSM-GRW</extra>",
+    )
+)
+if not extension.empty:
+    fig.add_trace(
+        go.Scatter(
+            x=extension["date"],
+            y=extension["gw"],
+            mode="lines",
+            name="OSM-GRW extension",
+            line=dict(color="#f57d6a", width=2, dash="dot"),
+            hoverinfo="skip",
+        )
+    )
+if not grw.empty and not extension.empty:
+    fig.add_trace(
+        go.Scatter(
+            x=[grw["date"].iloc[-1], extension["date"].iloc[0]],
+            y=[grw["gw"].iloc[-1], extension["gw"].iloc[0]],
+            mode="lines",
+            name="Gap (unobserved)",
+            line=dict(color="#9a9a9a", width=1, dash="dash"),
+            hoverinfo="skip",
+        )
+    )
+fig.update_layout(
+    height=430,
+    margin=dict(l=10, r=10, t=30, b=10),
+    legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+    yaxis_title="GW",
+    xaxis_title=None,
+    plot_bgcolor="#f2f1f0",
+    paper_bgcolor="#f2f1f0",
+    font=dict(family="Montserrat, sans-serif", size=12, color="#000000"),
+)
+fig.update_xaxes(linecolor="#000000", linewidth=1, showgrid=False)
+fig.update_yaxes(gridcolor="#d6d6d6", zeroline=False)
+display(HTML(to_html(fig, include_plotlyjs=False, full_html=False)))
+```
+
+The 2023 Q4 point is the calibration run against GRW; the 2026 points are the
+extension. The April 2026 value is 106.6 GW.
+
+## Where the capacity is
+
+```{python}
+#| echo: false
+#| output: asis
+
+if not states.empty:
+    top_states = states.head(12).iloc[::-1]
+    fig = go.Figure(
+        go.Bar(
+            x=top_states["capacity_gw"],
+            y=top_states["state"],
+            orientation="h",
+            marker_color="#f57d6a",
+            hovertemplate="%{y}<br>%{x:.2f} GW<extra></extra>",
+        )
+    )
+    fig.update_layout(
+        height=420,
+        margin=dict(l=10, r=10, t=10, b=10),
+        xaxis_title="GW",
+        yaxis_title=None,
+        plot_bgcolor="#f2f1f0",
+        paper_bgcolor="#f2f1f0",
+        font=dict(family="Montserrat, sans-serif", size=12, color="#000000"),
+    )
+    fig.update_xaxes(gridcolor="#d6d6d6", zeroline=False, linecolor="#000000")
+    fig.update_yaxes(showgrid=False, linecolor="#000000")
+    display(HTML(to_html(fig, include_plotlyjs=False, full_html=False)))
+```
+
+## Map preview
+
+```{python}
+#| echo: false
+#| output: asis
+
+preview_path = Path("data/solar_clusters_simplified.geojson")
+if preview_path.exists():
+    clusters = gpd.read_file(preview_path)
+    zmax = float(clusters["capacity_gw"].quantile(0.99)) or 1.0
+    marker_size = 2 + 8 * (clusters["capacity_gw"] / zmax).clip(0, 1).pow(0.5)
+    fig = go.Figure()
+    fig.add_trace(
+        go.Choroplethmap(
+            geojson="data/solar_clusters_simplified.geojson",
+            locations=clusters["cluster_id"],
+            z=clusters["capacity_gw"],
+            featureidkey="properties.cluster_id",
+            colorscale="Viridis",
+            zmin=0,
+            zmax=zmax,
+            marker_opacity=0.75,
+            marker_line_width=0,
+            colorbar=dict(title="GW"),
+            customdata=clusters[
+                ["state", "area_sq_km", "latitude", "longitude"]
+            ],
+            hovertemplate=(
+                "<b>Cluster %{location}</b><br>"
+                "State: %{customdata[0]}<br>"
+                "Capacity: %{z:.3f} GW<br>"
+                "Area: %{customdata[1]:.2f} km²<br>"
+                "Lat: %{customdata[2]:.5f}<br>"
+                "Lon: %{customdata[3]:.5f}<extra></extra>"
+            ),
+        )
+    )
+    fig.add_trace(
+        go.Scattermap(
+            lat=clusters["latitude"],
+            lon=clusters["longitude"],
+            mode="markers",
+            marker=dict(
+                size=marker_size,
+                color=clusters["capacity_gw"],
+                colorscale="Viridis",
+                cmin=0,
+                cmax=zmax,
+                opacity=0.9,
+            ),
+            customdata=clusters[["state", "area_sq_km", "capacity_gw"]],
+            hoverinfo="skip",
+            showlegend=False,
+        )
+    )
+    fig.update_layout(
+        map_style="carto-positron",
+        map_zoom=3.8,
+        map_center={"lat": 22.0, "lon": 80.0},
+        height=520,
+        margin=dict(l=0, r=0, t=0, b=0),
+        paper_bgcolor="#f2f1f0",
+        font=dict(family="Montserrat, sans-serif", size=12, color="#000000"),
+    )
+    display(HTML(to_html(fig, include_plotlyjs=False, full_html=False)))
+else:
+    print("Map data is not available yet.")
+```
+
+[Open the full map](map.qmd){.btn .btn-primary} with exact polygons and all clusters.
+
+## Largest clusters
+
+```{python}
+#| echo: false
+#| output: asis
+if not top.empty:
+    columns = ["cluster_id", "state", "capacity_gw", "area_sq_km", "latitude", "longitude"]
+    table = top[columns].copy()
+    table.columns = ["Cluster", "State", "GW", "km²", "Lat", "Lon"]
+    table["GW"] = table["GW"].map(lambda value: f"{value:.3f}")
+    table["km²"] = table["km²"].map(lambda value: f"{value:.2f}")
+    table["Lat"] = table["Lat"].map(lambda value: f"{value:.5f}")
+    table["Lon"] = table["Lon"].map(lambda value: f"{value:.5f}")
+    display(HTML(table.to_html(index=False, classes="table table-sm")))
+```
+
+Coordinates are cluster centroids in EPSG:4326 (WGS 84).
+
+## Data and method
+
+- [Download the latest release](data.qmd)
+- [Read the method](method.qmd)
+- [Paper: Measurement of renewable energy capacity in India](https://www.xkdr.org/paper/measurement-of-renewable-energy-capacity-in-india)
+- [LEAP blog: How much renewable energy capacity does India have?](https://blog.theleapjournal.org/2026/12/how-much-renewable-energy-capacity-does.html)
+
+The estimate covers utility-scale projects visible in OpenStreetMap. Rooftop
+solar is out of scope, and imagery cannot establish whether a plant is connected
+to the grid.

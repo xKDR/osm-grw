@@ -1,0 +1,14 @@
+# Trial configuration: run the full pipeline on a small slice of India.
+# Use with `TRIAL=1 make` in a disposable copy of the repository.
+preflight:
+  min_free_gb: 10
+
+planet:
+  max_quads: 10
+
+crop:
+  max_crops: 10
+
+validation:
+  # A 10-tile run cannot reproduce the published 130.7 GW total.
+  reference_quarter: null

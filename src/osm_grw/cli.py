@@ -40,6 +40,18 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Keep imagery, crops and predictions after publishing",
     )
+    run_parser.add_argument(
+        "--max-quads",
+        type=int,
+        default=None,
+        help="Optional cap on Planet quads (trial/debug)",
+    )
+    run_parser.add_argument(
+        "--max-crops",
+        type=int,
+        default=None,
+        help="Optional cap on crops (trial/debug)",
+    )
 
     status_parser = subparsers.add_parser("status", help="Show run history")
     _add_common(status_parser)
@@ -51,6 +63,14 @@ def build_parser() -> argparse.ArgumentParser:
     publish_parser = subparsers.add_parser("publish", help="Republish an existing quarter")
     _add_common(publish_parser)
     publish_parser.add_argument("--quarter", required=True)
+
+    site_parser = subparsers.add_parser("site", help="Build website data from outputs")
+    _add_common(site_parser)
+    site_parser.add_argument(
+        "--quarter",
+        default="latest",
+        help="Quarter such as 2026q3, or 'latest' (default)",
+    )
 
     return parser
 
@@ -76,7 +96,14 @@ def _context(cfg: dict, quarter_value: str, skip_checks: bool = False):
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    cfg = cfgmod.load_config(getattr(args, "config", None))
+    cfgmod.load_env()
+
+    overrides = {}
+    if getattr(args, "max_quads", None) is not None:
+        overrides.setdefault("planet", {})["max_quads"] = args.max_quads
+    if getattr(args, "max_crops", None) is not None:
+        overrides.setdefault("crop", {})["max_crops"] = args.max_crops
+    cfg = cfgmod.load_config(getattr(args, "config", None), overrides=overrides or None)
 
     try:
         if args.command == "run":
@@ -100,6 +127,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "publish":
             ctx = _context(cfg, args.quarter)
             print(json.dumps(publish.run(ctx), indent=2))
+            return 0
+        if args.command == "site":
+            from . import site
+
+            print(json.dumps(site.build(cfg, args.quarter), indent=2))
             return 0
     except resolve.QuarterNotPublished as exc:
         print(str(exc), file=sys.stderr)

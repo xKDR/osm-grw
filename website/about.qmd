@@ -1,0 +1,41 @@
+---
+title: "About"
+---
+
+OSM-GRW measures utility-scale solar capacity in India by combining
+OpenStreetMap project footprints with quarterly PlanetScope imagery and
+Microsoft's Global Renewables Watch segmentation model. The paper needed a
+series that ran past the published GRW end point in 2024 Q2. Microsoft released
+the model but not the second-stage false-positive filter, so OSM-GRW uses
+OpenStreetMap footprints as the spatial prior instead.
+
+The repository covers the satellite leg only. It does not ingest CEA or CMIE
+series, adjust for rooftop solar, or estimate wind capacity.
+
+## Authors
+
+- Rounak Hande, XKDR Forum
+- Utkarsh Narain, XKDR Forum
+- Ajay Shah, XKDR Forum
+
+## Related
+
+- [Paper: Measurement of renewable energy capacity in India](https://www.xkdr.org/paper/measurement-of-renewable-energy-capacity-in-india)
+- [LEAP blog: How much renewable energy capacity does India have?](https://blog.theleapjournal.org/2026/12/how-much-renewable-energy-capacity-does.html)
+- [Source code and data](https://github.com/xkdr/osm-grw)
+
+## Licence
+
+Code is MIT licensed. Data is CC BY 4.0. OSM data is ODbL; Planet imagery keeps
+Planet's terms; the GRW model is MIT.
+
+## Citation
+
+```bibtex
+@software{osmgrw2026,
+  title  = {OSM-GRW: measuring utility-scale solar capacity in India},
+  author = {Hande, Rounak and Narain, Utkarsh and Shah, Ajay},
+  year   = {2026},
+  url    = {https://github.com/xkdr/osm-grw}
+}
+```

@@ -1,0 +1,49 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - data/*.geojson
+    - data/*.json
+    - data/*.csv
+    - libs/*.js
+    - assets/*.png
+
+website:
+  title: "OSM-GRW"
+  site-url: "https://xkdr.github.io/osm-grw/"
+  repo-url: "https://github.com/xkdr/osm-grw"
+  navbar:
+    logo: "assets/XKDR_Logomark_RGB_Full_Colour.png"
+    background: primary
+    left:
+      - text: "Latest"
+        href: index.qmd
+      - text: "Map"
+        href: map.qmd
+      - text: "Data"
+        href: data.qmd
+      - text: "Method"
+        href: method.qmd
+      - text: "About"
+        href: about.qmd
+    right:
+      - icon: github
+        href: https://github.com/xkdr/osm-grw
+        text: GitHub
+  page-footer:
+    left: "XKDR Forum."
+    right: "[Paper](https://www.xkdr.org/paper/measurement-of-renewable-energy-capacity-in-india) · [Data](data.qmd) · [GitHub](https://github.com/xkdr/osm-grw)"
+
+format:
+  html:
+    theme: default
+    page-layout: full
+    css: styles.css
+    toc: true
+    code-fold: true
+    include-in-header:
+      - text: |
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+          <script src="libs/plotly.min.js"></script>

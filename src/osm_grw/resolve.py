@@ -70,6 +70,14 @@ def _parse_date(value: str | None) -> date | None:
         return None
 
 
+def _window_ok(first, last, target_start, target_end, grace_days: int) -> bool:
+    """Allow a small grace window around the quarter boundary."""
+    if not first or not last:
+        return True
+    grace = timedelta(days=grace_days)
+    return target_start - grace <= first <= last <= target_end + grace
+
+
 def _mosaic_quarter(mosaic: dict) -> tuple[int, int] | None:
     match = NAME_QUARTER_PATTERN.search(mosaic.get("name", ""))
     if match:
@@ -103,6 +111,7 @@ def discover_mosaic(session, cfg: dict, quarter: tuple[int, int], log=None) -> d
     log = log or get_logger()
     year, qnum = quarter
     target_start, target_end = quarter_bounds(year, qnum)
+    grace_days = int(cfgmod.get(cfg, "planet.mosaic_grace_days", 7) or 0)
 
     candidates = []
     for mosaic in list_mosaics(session, cfg, log=log):
@@ -111,13 +120,14 @@ def discover_mosaic(session, cfg: dict, quarter: tuple[int, int], log=None) -> d
             continue
         first = _parse_date(mosaic.get("first_acquired"))
         last = _parse_date(mosaic.get("last_acquired"))
-        if first and last and not (target_start <= first <= last <= target_end):
+        if not _window_ok(first, last, target_start, target_end, grace_days):
             log.warning(
-                "Skipping %s: acquisition window %s to %s falls outside %s",
+                "Skipping %s: acquisition window %s to %s falls outside %s (+/-%d days)",
                 mosaic.get("name"),
                 first,
                 last,
                 quarter_label(year, qnum),
+                grace_days,
             )
             continue
         candidates.append(mosaic)

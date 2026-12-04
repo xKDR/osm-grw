@@ -85,6 +85,14 @@ def _quad_geometry(quad: dict):
     return None
 
 
+def _quad_intersects_osm(quad, osm_gdf) -> bool:
+    geometry = _quad_geometry(quad)
+    if geometry is None:
+        return False
+    candidate = gpd.GeoSeries([geometry], crs="EPSG:4326").to_crs(TARGET_CRS).iloc[0]
+    return bool(osm_gdf.intersects(candidate).any())
+
+
 def _process_quad(quad, session, acquisition, out_dir, osm_gdf, timeout, log):
     quad_id = quad["id"]
     output = os.path.join(out_dir, f"india_{acquisition}_quad_{quad_id}.tiff")
@@ -158,6 +166,17 @@ def run(ctx) -> dict:
     try:
         quads = _list_quads(session, cfg, mosaic["id"], bounds)
         log.info("Mosaic %s lists %d quads over India", mosaic["id"], len(quads))
+        candidates = [quad for quad in quads if _quad_intersects_osm(quad, osm_gdf)]
+        intersecting = len(candidates)
+        max_quads = int(cfgmod.get(cfg, "planet.max_quads", 0) or 0)
+        if max_quads:
+            candidates = candidates[:max_quads]
+        log.info(
+            "Mosaic %s: %d quads intersect OSM solar polygons; downloading %d",
+            mosaic["id"],
+            intersecting,
+            len(candidates),
+        )
         counts = {"downloaded": 0, "skipped": 0, "failed": 0}
         workers = cfgmod.get(cfg, "planet.max_workers", 4)
         with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -165,7 +184,7 @@ def run(ctx) -> dict:
                 pool.submit(
                     _process_quad, quad, session, acquisition, str(out_dir), osm_gdf, timeout, log
                 )
-                for quad in quads
+                for quad in candidates
             ]
             for future in as_completed(futures):
                 counts[future.result()] += 1
@@ -178,6 +197,7 @@ def run(ctx) -> dict:
         counts["skipped"],
         counts["failed"],
     )
-    counts["total_quads"] = len(quads)
+    counts["total_quads"] = len(candidates)
+    counts["intersecting_quads"] = intersecting
     counts["acquisition"] = acquisition
     return counts

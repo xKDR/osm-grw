@@ -7,6 +7,17 @@
 runs/*
 !runs/.gitkeep
 
+# Published full-resolution data lives in GitHub Releases, not git.
+outputs/*/india_grw.geojson
+outputs/*/india_solar_clusters.geojson
+outputs/latest
+website/data/solar_clusters.geojson
+dist/
+*.zip
+
+# Working notes and the paper/blog source are kept outside the standalone repo.
+material/
+
 # Upstream GRW checkout and weights are recreated by `make setup`
 vendor/
 
@@ -16,8 +27,11 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 build/
-dist/
 .pixi/
+
+# Quarto
+website/_site/
+website/.quarto/
 
 # Data downloads and rasters
 *.osm.pbf

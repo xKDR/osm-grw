@@ -18,6 +18,25 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+def load_env(path: str | Path | None = None) -> None:
+    """Load a simple KEY=VALUE .env file without adding a dependency.
+
+    Existing environment variables win, so a shell export overrides .env.
+    """
+    env_path = Path(path).expanduser() if path else repo_root() / ".env"
+    if not env_path.exists():
+        return
+    for raw in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, value)
+
+
 def _deep_merge(base: dict, override: dict) -> dict:
     for key, value in override.items():
         if isinstance(value, dict) and isinstance(base.get(key), dict):

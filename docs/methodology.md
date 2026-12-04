@@ -6,15 +6,18 @@ repository implements.
 
 ## Why a hybrid approach
 
-The Global Renewables Watch (GRW) dataset applies a segmentation model to
-satellite imagery and converts detected panel area to capacity. Its first-stage
-model has high recall and low precision: run over a whole country, it labels
-dark surfaces such as rivers as solar panels. Microsoft's second-stage support
-vector machine, which removes those false positives, was not released.
+The paper needed a large-scale solar series that extends past the published GRW
+end point in 2024 Q2. The Global Renewables Watch (GRW) dataset applies a
+segmentation model to satellite imagery and converts detected panel area to
+capacity. Its first-stage model has high recall and low precision: run over a
+whole country, it labels dark surfaces such as rivers as solar panels.
+Microsoft released the model but not the
+[second-stage support vector machine](https://arxiv.org/abs/2503.14860) that
+removes those false positives.
 
-The OSM-GRW approach replaces the missing filter with a spatial prior from
-OpenStreetMap. We only look where OSM says there is a solar project. This
-raises precision at the cost of recall: a project absent from OSM is missed.
+OSM-GRW supplies the missing filter with a spatial prior from OpenStreetMap. We
+only look where OSM says there is a solar project. This raises precision at the
+cost of recall: a project absent from OSM is missed.
 
 ## Steps
 
@@ -75,13 +78,44 @@ crops can overlap, so all detections are dissolved before clustering.
 
 ```
 area_sq_km  = projected_area_m2 / 1e6
-capacity_mw = area_sq_km * 68.69
+capacity_mw = area_sq_km * factor_for_year
 capacity_gw = capacity_mw / 1000
 ```
 
-68.69 MW/km2 is the GRW nameplate density for fixed-tilt solar from 2022
-onwards (Robinson et al., 2025). The paper's footnote gives the full schedule:
-51.5 MW/km2 before 2019, rising by 4.33 MW/km2 per year to a cap of 68.69.
+`factor_for_year` is the nameplate density for the calendar year of the
+quarter, in MW per km²:
+
+| Year | Factor (MW/km²) |
+|---|---|
+| 2018 | 51.5 |
+| 2019 | 55.8 |
+| 2020 | 60.09 |
+| 2021 | 64.4 |
+| 2022 | 68.69 |
+| 2023 | 68.69 |
+| 2024 | 68.69 |
+
+These are multiplication factors applied to detected panel area. They are not
+capacity utilisation factors or plant load factors. Years before 2019 use
+51.5 MW/km², and years after 2024 use 68.69 MW/km²; a 2026 quarter therefore
+uses 68.69 MW/km².
+
+The table and the linear interpolation come from the
+[Global Renewables Watch FAQ](https://www.globalrenewableswatch.org/faq). The
+FAQ scales from 30 MW/km² in 2013 to 69 MW/km² in 2022, about 4.33 MW/km² per
+year, and assumes that the first year a solar farm is detected equals its
+construction year. OSM-GRW does not track first detection, so it uses the
+calendar year of the quarter as a proxy. For 2022 and later quarters this is
+68.69 MW/km², the value used in the published release.
+
+The arXiv paper's text reports 65.9 MW/km² for 2022–2024. The official FAQ
+gives 68.69 MW/km², which this release uses to reproduce the published 130.7 GW
+estimate. The schedule is stored in `capacity.year_factors` in
+`config/defaults.yml`.
+
+The dissolved cluster polygons are written to
+`outputs/<quarter>/india_solar_clusters.geojson` and are the most convenient
+file for analysis.
 
 The satellite estimate covers large-scale projects only. Rooftop and
 small-scale installations are outside the scope of this pipeline, and no
@@ -90,9 +124,9 @@ rooftop adjustment is applied.
 ## Calibration
 
 The same procedure applied to December 2023 reproduces the published GRW
-estimate within 1.7%. This checks replication of the GRW method, not accuracy
-against metered installed capacity. `scripts/` and `docs/reproducing.md`
-describe how to repeat it.
+estimate within 1.7%. This is a replication check of the GRW method; it says
+nothing about accuracy against metered installed capacity. `scripts/` and
+`docs/reproducing.md` describe how to repeat it.
 
 ## Validation
 
@@ -114,3 +148,15 @@ records that validation was overridden.
 - Rooftop and small-scale installations are not observed.
 - The model is trained on imagery similar to the PlanetScope quarterly
   basemaps; other sensors are out of scope.
+
+## References
+
+- Robinson, C., Ortiz, A., Kim, A., Dodhia, R., Zolli, A., Nagaraju, S. K.,
+  Oakleaf, J., Kiesecker, J., & Ferres, J. M. L. (2025). *Global Renewables
+  Watch: A Temporal Dataset of Solar and Wind Energy Derived from Satellite
+  Imagery*. arXiv:2503.14860. <https://arxiv.org/abs/2503.14860>
+- Global Renewables Watch. *FAQ: How is solar and wind capacity measured?*
+  <https://www.globalrenewableswatch.org/faq> (accessed 4 December 2026).
+- Hande, R., Narain, U., & Shah, A. (2026). *Measurement of renewable energy
+  capacity in India*. XKDR Working Paper 45.
+  <https://www.xkdr.org/paper/measurement-of-renewable-energy-capacity-in-india>

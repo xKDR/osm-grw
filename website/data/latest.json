@@ -1,0 +1,542 @@
+{
+  "quarter": "2026q3",
+  "total_gw_large_scale": 130.7478,
+  "clusters": 4425,
+  "area_sq_km": 1903.4477,
+  "run_date": "2026-12-03",
+  "pbf": "https://download.geofabrik.de/asia/india-260901.osm.pbf",
+  "mosaic": "PlanetScope quarterly basemap, 2026 Q3",
+  "config_hash": "legacy-import",
+  "validation_passed": true,
+  "state_totals": [
+    {
+      "state": "RAJASTHAN",
+      "capacity_gw": 47.7906,
+      "clusters": 591
+    },
+    {
+      "state": "GUJARAT",
+      "capacity_gw": 24.9669,
+      "clusters": 543
+    },
+    {
+      "state": "KARNATAKA",
+      "capacity_gw": 12.6627,
+      "clusters": 622
+    },
+    {
+      "state": "TAMIL NADU",
+      "capacity_gw": 8.3655,
+      "clusters": 579
+    },
+    {
+      "state": "TELANGANA",
+      "capacity_gw": 8.0258,
+      "clusters": 666
+    },
+    {
+      "state": "ANDHRA PRADESH",
+      "capacity_gw": 7.3296,
+      "clusters": 205
+    },
+    {
+      "state": "MADHYA PRADESH",
+      "capacity_gw": 6.3853,
+      "clusters": 229
+    },
+    {
+      "state": "MAHARASHTRA",
+      "capacity_gw": 5.355,
+      "clusters": 386
+    },
+    {
+      "state": "UTTAR PRADESH",
+      "capacity_gw": 3.5773,
+      "clusters": 131
+    },
+    {
+      "state": "PUNJAB",
+      "capacity_gw": 1.6864,
+      "clusters": 84
+    },
+    {
+      "state": "CHHATTISGARH",
+      "capacity_gw": 0.8221,
+      "clusters": 47
+    },
+    {
+      "state": "ODISHA",
+      "capacity_gw": 0.7776,
+      "clusters": 52
+    },
+    {
+      "state": "UTTARAKHAND",
+      "capacity_gw": 0.5138,
+      "clusters": 48
+    },
+    {
+      "state": "HARYANA",
+      "capacity_gw": 0.4724,
+      "clusters": 43
+    },
+    {
+      "state": "KERALA",
+      "capacity_gw": 0.4685,
+      "clusters": 58
+    },
+    {
+      "state": "JHARKHAND",
+      "capacity_gw": 0.2968,
+      "clusters": 16
+    },
+    {
+      "state": "ASSAM",
+      "capacity_gw": 0.2672,
+      "clusters": 14
+    },
+    {
+      "state": "BIHAR",
+      "capacity_gw": 0.2255,
+      "clusters": 19
+    },
+    {
+      "state": "WEST BENGAL",
+      "capacity_gw": 0.208,
+      "clusters": 33
+    },
+    {
+      "state": "nan",
+      "capacity_gw": 0.2064,
+      "clusters": 6
+    },
+    {
+      "state": "DELHI",
+      "capacity_gw": 0.1672,
+      "clusters": 11
+    },
+    {
+      "state": "HIMACHAL PRADESH",
+      "capacity_gw": 0.0518,
+      "clusters": 13
+    },
+    {
+      "state": "ANDAMAN & NICOBAR",
+      "capacity_gw": 0.0336,
+      "clusters": 6
+    },
+    {
+      "state": "CHANDIGARH",
+      "capacity_gw": 0.0231,
+      "clusters": 4
+    },
+    {
+      "state": "LADAKH",
+      "capacity_gw": 0.0211,
+      "clusters": 7
+    },
+    {
+      "state": "PUDUCHERRY",
+      "capacity_gw": 0.0184,
+      "clusters": 2
+    },
+    {
+      "state": "DAMAN & DIU",
+      "capacity_gw": 0.0114,
+      "clusters": 1
+    },
+    {
+      "state": "DADRA & NAGAR HAVELI",
+      "capacity_gw": 0.0075,
+      "clusters": 2
+    },
+    {
+      "state": "GOA",
+      "capacity_gw": 0.0066,
+      "clusters": 4
+    },
+    {
+      "state": "ARUNACHAL PRADESH",
+      "capacity_gw": 0.002,
+      "clusters": 1
+    },
+    {
+      "state": "MIZORAM",
+      "capacity_gw": 0.0019,
+      "clusters": 2
+    }
+  ],
+  "top_clusters": [
+    {
+      "cluster_id": 159,
+      "state": "GUJARAT",
+      "capacity_gw": 11.9113,
+      "area_sq_km": 173.4072,
+      "latitude": 24.12086,
+      "longitude": 69.40355
+    },
+    {
+      "cluster_id": 2521,
+      "state": "KARNATAKA",
+      "capacity_gw": 1.7786,
+      "area_sq_km": 25.8929,
+      "latitude": 14.28719,
+      "longitude": 77.42086
+    },
+    {
+      "cluster_id": 586,
+      "state": "RAJASTHAN",
+      "capacity_gw": 1.605,
+      "area_sq_km": 23.3658,
+      "latitude": 27.47492,
+      "longitude": 71.97232
+    },
+    {
+      "cluster_id": 767,
+      "state": "RAJASTHAN",
+      "capacity_gw": 1.5864,
+      "area_sq_km": 23.0947,
+      "latitude": 27.51423,
+      "longitude": 72.41386
+    },
+    {
+      "cluster_id": 953,
+      "state": "RAJASTHAN",
+      "capacity_gw": 1.5715,
+      "area_sq_km": 22.8782,
+      "latitude": 28.24215,
+      "longitude": 73.24139
+    },
+    {
+      "cluster_id": 286,
+      "state": "GUJARAT",
+      "capacity_gw": 1.2742,
+      "area_sq_km": 18.55,
+      "latitude": 23.90659,
+      "longitude": 71.20311
+    },
+    {
+      "cluster_id": 170,
+      "state": "GUJARAT",
+      "capacity_gw": 1.2717,
+      "area_sq_km": 18.514,
+      "latitude": 24.17846,
+      "longitude": 69.30739
+    },
+    {
+      "cluster_id": 968,
+      "state": "RAJASTHAN",
+      "capacity_gw": 1.1747,
+      "area_sq_km": 17.102,
+      "latitude": 28.31794,
+      "longitude": 73.22963
+    },
+    {
+      "cluster_id": 328,
+      "state": "RAJASTHAN",
+      "capacity_gw": 1.0298,
+      "area_sq_km": 14.9927,
+      "latitude": 26.30207,
+      "longitude": 71.09597
+    },
+    {
+      "cluster_id": 793,
+      "state": "RAJASTHAN",
+      "capacity_gw": 0.9622,
+      "area_sq_km": 14.0082,
+      "latitude": 27.64434,
+      "longitude": 72.57768
+    },
+    {
+      "cluster_id": 148,
+      "state": "GUJARAT",
+      "capacity_gw": 0.9618,
+      "area_sq_km": 14.0017,
+      "latitude": 24.06377,
+      "longitude": 69.36755
+    },
+    {
+      "cluster_id": 404,
+      "state": "RAJASTHAN",
+      "capacity_gw": 0.9324,
+      "area_sq_km": 13.5736,
+      "latitude": 26.87156,
+      "longitude": 71.49784
+    },
+    {
+      "cluster_id": 3310,
+      "state": "ANDHRA PRADESH",
+      "capacity_gw": 0.9285,
+      "area_sq_km": 13.5174,
+      "latitude": 15.68249,
+      "longitude": 78.26758
+    },
+    {
+      "cluster_id": 593,
+      "state": "RAJASTHAN",
+      "capacity_gw": 0.9219,
+      "area_sq_km": 13.4206,
+      "latitude": 27.52925,
+      "longitude": 71.95315
+    },
+    {
+      "cluster_id": 963,
+      "state": "RAJASTHAN",
+      "capacity_gw": 0.8785,
+      "area_sq_km": 12.7899,
+      "latitude": 28.2728,
+      "longitude": 73.03321
+    },
+    {
+      "cluster_id": 544,
+      "state": "RAJASTHAN",
+      "capacity_gw": 0.8554,
+      "area_sq_km": 12.4532,
+      "latitude": 26.5373,
+      "longitude": 71.60143
+    },
+    {
+      "cluster_id": 914,
+      "state": "RAJASTHAN",
+      "capacity_gw": 0.8334,
+      "area_sq_km": 12.1335,
+      "latitude": 28.14442,
+      "longitude": 73.14108
+    },
+    {
+      "cluster_id": 587,
+      "state": "RAJASTHAN",
+      "capacity_gw": 0.8332,
+      "area_sq_km": 12.1304,
+      "latitude": 27.48019,
+      "longitude": 72.01449
+    },
+    {
+      "cluster_id": 389,
+      "state": "RAJASTHAN",
+      "capacity_gw": 0.755,
+      "area_sq_km": 10.992,
+      "latitude": 26.78473,
+      "longitude": 71.3824
+    },
+    {
+      "cluster_id": 712,
+      "state": "RAJASTHAN",
+      "capacity_gw": 0.7471,
+      "area_sq_km": 10.8767,
+      "latitude": 27.38914,
+      "longitude": 72.21161
+    }
+  ],
+  "history": [
+    {
+      "date": "2017-10-01",
+      "quarter": "",
+      "gw": 21.7417,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2018-01-01",
+      "quarter": "",
+      "gw": 25.3112,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2018-04-01",
+      "quarter": "",
+      "gw": 26.7896,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2018-07-01",
+      "quarter": "",
+      "gw": 28.4951,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2018-10-01",
+      "quarter": "",
+      "gw": 30.5693,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2019-01-01",
+      "quarter": "",
+      "gw": 31.9419,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2019-04-01",
+      "quarter": "",
+      "gw": 32.8677,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2019-07-01",
+      "quarter": "",
+      "gw": 36.6926,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2019-10-01",
+      "quarter": "",
+      "gw": 38.3761,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2020-01-01",
+      "quarter": "",
+      "gw": 39.6427,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2020-04-01",
+      "quarter": "",
+      "gw": 40.0766,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2020-07-01",
+      "quarter": "",
+      "gw": 42.1793,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2020-10-01",
+      "quarter": "",
+      "gw": 45.7003,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2021-01-01",
+      "quarter": "",
+      "gw": 47.3976,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2021-04-01",
+      "quarter": "",
+      "gw": 49.207,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2021-07-01",
+      "quarter": "",
+      "gw": 50.4793,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2021-10-01",
+      "quarter": "",
+      "gw": 54.7778,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2022-01-01",
+      "quarter": "",
+      "gw": 60.8068,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2022-04-01",
+      "quarter": "",
+      "gw": 64.5784,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2022-07-01",
+      "quarter": "",
+      "gw": 67.8977,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2022-10-01",
+      "quarter": "",
+      "gw": 69.2633,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2023-01-01",
+      "quarter": "",
+      "gw": 69.6035,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2023-04-01",
+      "quarter": "",
+      "gw": 69.9217,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2023-07-01",
+      "quarter": "",
+      "gw": 70.2083,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2023-10-01",
+      "quarter": "",
+      "gw": 70.7359,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2024-01-01",
+      "quarter": "",
+      "gw": 70.7429,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2024-01-01",
+      "quarter": "2023q4",
+      "gw": 69.5727,
+      "series": "OSM-GRW",
+      "note": "Calibration against GRW, Q4 2023 (dated Jan 2024)"
+    },
+    {
+      "date": "2024-04-01",
+      "quarter": "",
+      "gw": 74.5093,
+      "series": "GRW",
+      "note": "GRW published quarterly series"
+    },
+    {
+      "date": "2026-04-01",
+      "quarter": "2026q2",
+      "gw": 106.6,
+      "series": "OSM-GRW",
+      "note": "Point estimate, Apr 2026"
+    },
+    {
+      "date": "2026-09-30",
+      "quarter": "2026q3",
+      "gw": 130.7478,
+      "series": "OSM-GRW",
+      "note": "Published quarterly release"
+    }
+  ]
+}
