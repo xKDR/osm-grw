@@ -29,6 +29,14 @@ series, adjust for rooftop solar, or estimate wind capacity.
 Code is MIT licensed. Data is CC BY 4.0. OSM data is ODbL; Planet imagery keeps
 Planet's terms; the GRW model is MIT.
 
+PlanetScope imagery is © Planet Labs PBC and remains subject to
+[Planet's Terms of Use](https://www.planet.com/terms-of-use/) and the
+[Master Content License Agreement](https://www.planet.com/licensing-information/).
+The published files contain derived vector data only and no PlanetScope source
+imagery. Required attribution:
+
+> Imagery © Planet Labs PBC, processed by XKDR Forum.
+
 ## Citation
 
 ```bibtex

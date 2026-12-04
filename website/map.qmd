@@ -94,3 +94,7 @@ display(HTML(to_html(fig, include_plotlyjs=False, full_html=False)))
 The full-resolution data is in the [latest release](data.qmd). The map layer is
 generated from the exact cluster polygons; the home page uses a simplified
 preview to load quickly.
+
+Imagery © Planet Labs PBC, processed by XKDR Forum. The map shows derived vector
+data only; no PlanetScope source imagery is redistributed. See
+[Planet's Terms of Use](https://www.planet.com/terms-of-use/).

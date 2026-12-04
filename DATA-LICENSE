@@ -16,12 +16,21 @@ Underlying sources keep their own terms:
 
 - OpenStreetMap data: Open Database License (ODbL), (c) OpenStreetMap
   contributors, https://www.openstreetmap.org/copyright
-- PlanetScope imagery: Planet Labs PBC licence terms
+- PlanetScope imagery: © Planet Labs PBC, Planet Terms of Use,
+  https://www.planet.com/terms-of-use/
 - Global Renewables Watch model and weights: MIT, Microsoft
 - Geofabrik OSM extracts: Geofabrik terms of use
 
 The detected polygons are derived from PlanetScope imagery and an OSM spatial
-prior. Before redistributing full-resolution polygons, confirm that Planet's
-Basemaps terms permit public redistribution of derived vector data. If they do
-not, publish aggregate tables and centroids only, and keep the full polygons
-internal.
+prior. The published outputs contain no PlanetScope source imagery: they are
+derived vector data, and the imagery cannot be extracted from them. PlanetScope
+imagery remains subject to Planet's Terms of Use and the Master Content License
+Agreement (https://www.planet.com/licensing-information/).
+
+Required imagery attribution:
+
+  Imagery © Planet Labs PBC, processed by XKDR Forum.
+
+Display this notice in any media or application that reproduces the derived
+data. The CC BY 4.0 licence above covers the derived polygons, tables and report
+text only; it does not grant any rights to PlanetScope imagery.

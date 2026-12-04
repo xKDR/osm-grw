@@ -31,7 +31,7 @@ website:
         href: https://github.com/xkdr/osm-grw
         text: GitHub
   page-footer:
-    left: "XKDR Forum."
+    left: "XKDR Forum · Imagery © Planet Labs PBC"
     right: "[Paper](https://www.xkdr.org/paper/measurement-of-renewable-energy-capacity-in-india) · [Data](data.qmd) · [GitHub](https://github.com/xkdr/osm-grw)"
 
 format:

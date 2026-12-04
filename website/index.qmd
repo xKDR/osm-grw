@@ -264,3 +264,7 @@ Coordinates are cluster centroids in EPSG:4326 (WGS 84).
 The estimate covers utility-scale projects visible in OpenStreetMap. Rooftop
 solar is out of scope, and imagery cannot establish whether a plant is connected
 to the grid.
+
+Imagery © Planet Labs PBC, processed by XKDR Forum. The published polygons are
+derived vector data and contain no PlanetScope source imagery. See
+[Planet's Terms of Use](https://www.planet.com/terms-of-use/).

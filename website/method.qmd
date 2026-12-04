@@ -100,3 +100,7 @@ nothing about accuracy against metered installed capacity.
 
 See [`docs/methodology.md`](https://github.com/xkdr/osm-grw/blob/main/docs/methodology.md)
 for the full technical note.
+
+Imagery © Planet Labs PBC, processed by XKDR Forum. The published polygons are
+derived vector data and contain no PlanetScope source imagery. See
+[Planet's Terms of Use](https://www.planet.com/terms-of-use/).

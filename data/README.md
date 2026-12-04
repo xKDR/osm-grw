@@ -51,3 +51,12 @@ detection. The schedule is stored in `config/defaults.yml` under
 | OSM extract | Geofabrik, `asia/india-YYMMDD.osm.pbf` |
 | PlanetScope imagery | Planet Basemaps API |
 | GRW solar model | `microsoft/global-renewables-watch` release v1.1 |
+
+## Attribution
+
+PlanetScope imagery is © Planet Labs PBC and remains subject to
+[Planet's Terms of Use](https://www.planet.com/terms-of-use/). The published
+outputs are derived vector data and contain no PlanetScope source imagery.
+Required attribution:
+
+> Imagery © Planet Labs PBC, processed by XKDR Forum.

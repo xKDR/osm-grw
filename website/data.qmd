@@ -121,6 +121,14 @@ uses the quarter year as a proxy because it does not track first detection.
 Data is released under CC BY 4.0. OSM data is ODbL; Planet imagery keeps
 Planet's terms; the GRW model is MIT. See `DATA-LICENSE` in the repository.
 
+PlanetScope imagery is © Planet Labs PBC and remains subject to
+[Planet's Terms of Use](https://www.planet.com/terms-of-use/) and the
+[Master Content License Agreement](https://www.planet.com/licensing-information/).
+The published files contain derived vector data only and no PlanetScope source
+imagery. Required attribution:
+
+> Imagery © Planet Labs PBC, processed by XKDR Forum.
+
 ```bibtex
 @software{osmgrw2026,
   title  = {OSM-GRW: measuring utility-scale solar capacity in India},

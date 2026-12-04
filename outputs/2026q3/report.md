@@ -18,6 +18,11 @@ The estimate covers utility-scale projects visible in OpenStreetMap. Rooftop
 solar and small-scale installations are out of scope, and the method cannot
 establish whether a detected plant is connected to the grid.
 
+Imagery © Planet Labs PBC, processed by XKDR Forum. PlanetScope imagery remains
+subject to Planet's Terms of Use (https://www.planet.com/terms-of-use/). The
+published files contain derived vector data only and no PlanetScope source
+imagery.
+
 ## Links
 
 - Paper: https://www.xkdr.org/paper/measurement-of-renewable-energy-capacity-in-india

@@ -161,6 +161,14 @@ Code is MIT licensed. Data under `data/` and `outputs/` is CC BY 4.0. See
 `LICENSE` and `DATA-LICENSE`. OSM data is ODbL; Planet imagery keeps Planet's
 terms; the GRW model is MIT.
 
+PlanetScope imagery is © Planet Labs PBC and remains subject to
+[Planet's Terms of Use](https://www.planet.com/terms-of-use/) and the
+[Master Content License Agreement](https://www.planet.com/licensing-information/).
+The published polygons are derived vector data and contain no PlanetScope source
+imagery. Required attribution:
+
+> Imagery © Planet Labs PBC, processed by XKDR Forum.
+
 ## Citation
 
 ```bibtex
